@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+- Datensatz-Quellen: neue Einstellung „URL-Profile von Tabelle“. Liegt das Profil des url-Addons (oder von virtual_urls) auf einer anderen Tabelle mit denselben IDs, typisch einer Datenbank-View, gelten dessen Schemata jetzt auch für die YForm-Tabelle. Vorher waren solche Datensätze nicht verlinkbar: Der Picker zeigte keine URL, `yform://`-Links lösten nicht auf.
+- Datensatz-Listen: Ist die Spalte `status` eine Relation (Verweis auf eine Statustabelle), werden Datensätze nicht mehr grau als offline dargestellt.
+
 ## 1.1.0
 - Medien verlinken: Button „Medium auswählen“ oben rechts im Overlay, wenn ein Editor (CKEditor 5, TinyMCE, MForm, Builder) einen Link wählt. Öffnet MediaPlace, ohne MediaPlace den klassischen Medienpool; Ergebnis ist `/media/datei`. Abbrechen führt zurück zur Linkmap. Ersetzt den Tab „Medienpool“ des alten TinyMCE-Linkpopups, der mit dem Overlay nicht mehr erreichbar war.
 - TinyMCE: Durchsuchen bei einem bestehenden `/media/`-Link öffnet die Medienauswahl direkt und liefert den vollständigen Pfad. Mit MediaPlace kam vorher nur der Dateiname zurück.

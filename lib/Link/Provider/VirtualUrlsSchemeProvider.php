@@ -4,6 +4,7 @@ namespace FriendsOfRedaxo\Linkmap\Link\Provider;
 
 use FriendsOfRedaxo\Linkmap\Link\Scheme;
 use FriendsOfRedaxo\Linkmap\Link\SchemeProviderInterface;
+use FriendsOfRedaxo\Linkmap\TableConfig;
 use FriendsOfRedaxo\VirtualUrl\VirtualUrlsHelper;
 use rex_addon;
 use rex_article;
@@ -37,7 +38,13 @@ final class VirtualUrlsSchemeProvider implements SchemeProviderInterface
     public function getSchemes(string $table): array
     {
         $schemes = [];
-        foreach (VirtualUrlsHelper::getProfilesByTable($table) as $profile) {
+        $profiles = [];
+        foreach (TableConfig::urlTables($table) as $urlTable) {
+            foreach (VirtualUrlsHelper::getProfilesByTable($urlTable) as $profile) {
+                $profiles[] = $profile;
+            }
+        }
+        foreach ($profiles as $profile) {
             $articleId = (int) $profile['article_id'];
             $clang = (int) ($profile['clang_id'] ?? -1);
             $article = rex_article::get($articleId, $clang > 0 ? $clang : null);
