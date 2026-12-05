@@ -4,6 +4,7 @@ namespace FriendsOfRedaxo\Linkmap\Link\Provider;
 
 use FriendsOfRedaxo\Linkmap\Link\Scheme;
 use FriendsOfRedaxo\Linkmap\Link\SchemeProviderInterface;
+use FriendsOfRedaxo\Linkmap\TableConfig;
 use rex_addon;
 use rex_article;
 use rex_i18n;
@@ -13,6 +14,7 @@ use Url\Url;
 use Url\UrlManagerSql;
 
 use function count;
+use function in_array;
 
 /**
  * url-Addon: jedes Profil einer Tabelle ist ein Schema (Key = Namespace).
@@ -40,8 +42,10 @@ final class UrlAddonSchemeProvider implements SchemeProviderInterface
     public function getSchemes(string $table): array
     {
         $schemes = [];
+        // Profile der Tabelle selbst und ggf. der URL-Quelltabelle (View mit denselben IDs)
+        $tables = TableConfig::urlTables($table);
         foreach (Profile::getAll() as $profile) {
-            if ($profile->getTableName() !== $table) {
+            if (!in_array($profile->getTableName(), $tables, true)) {
                 continue;
             }
             $articleId = (int) $profile->getArticleId();

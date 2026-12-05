@@ -422,6 +422,11 @@ final class YFormSourceProvider implements SourceProviderInterface
         $tableName = $table->getTableName();
         $name = $this->label($dataset, $config, $columns);
         $status = in_array('status', $columns, true) ? (int) $dataset->getValue('status') : null;
+        // Eine Relation "status" (Verweis auf eine Statustabelle) sagt nichts über online/offline
+        $statusField = $table->getValueFields()['status'] ?? null;
+        if (null !== $statusField && str_starts_with((string) $statusField->getTypeName(), 'be_manager_relation')) {
+            $status = null;
+        }
         $meta = [];
         foreach (['updatedate', 'createdate'] as $dateColumn) {
             if (in_array($dateColumn, $columns, true) && '' !== (string) $dataset->getValue($dateColumn)) {

@@ -64,6 +64,7 @@ if (\FriendsOfRedaxo\Linkmap\Source\YFormSourceProvider::isAvailable()) {
                     'filter' => trim((string) ($values['filter'] ?? '')),
                     'clang_field' => trim((string) ($values['clang_field'] ?? '')),
                     'url_template' => trim((string) ($values['url_template'] ?? '')),
+                    'url_table' => trim((string) ($values['url_table'] ?? '')),
                     'schemes' => implode(',', array_map('strval', array_values((array) ($values['schemes'] ?? [])))),
                 ];
             }
@@ -103,7 +104,8 @@ if (\FriendsOfRedaxo\Linkmap\Source\YFormSourceProvider::isAvailable()) {
             . '<td>' . $field('order', 'id DESC') . '</td>'
             . '<td>' . $field('filter', 'status = 1') . '</td>'
             . '<td>' . $field('clang_field', 'clang_id') . '</td>'
-            . '<td>' . $schemeInfo . '<div style="margin-top:4px">' . $field('url_template', '/news/{id}') . '</div></td>'
+            . '<td>' . $schemeInfo . '<div style="margin-top:4px">' . $field('url_template', '/news/{id}') . '</div>'
+                . '<div style="margin-top:4px" title="' . rex_escape(rex_i18n::msg('linkmap_tables_url_table_hint')) . '">' . $field('url_table', rex_i18n::msg('linkmap_tables_url_table_placeholder')) . '</div></td>'
             . '</tr>';
     }
 

@@ -20,6 +20,8 @@ use function is_array;
  *   clang_field  Spalte mit Sprach-ID, leer = sprachunabhaengig
  *   url_template Fallback-URL ohne Schema, z.B. "/news/{id}" (Platzhalter {spalte})
  *   schemes      erlaubte URL-Schemata (Kennungen wie "url:news,vu:3"); leer = alle
+ *   url_table    URL-Profile zusaetzlich von dieser Tabelle uebernehmen (z.B. eine
+ *                Datenbank-View mit denselben IDs, auf der das url-Addon-Profil liegt)
  */
 final class TableConfig
 {
@@ -53,6 +55,18 @@ final class TableConfig
     {
         $raw = (string) (self::get($table)['schemes'] ?? '');
         return array_values(array_filter(array_map('trim', explode(',', $raw)), static fn (string $s): bool => '' !== $s));
+    }
+
+    /**
+     * Tabellen, deren URL-Profile fuer diese Tabelle gelten: die Tabelle selbst
+     * und ggf. die eingestellte URL-Quelltabelle (gleiche IDs, z.B. eine View).
+     *
+     * @return list<string>
+     */
+    public static function urlTables(string $table): array
+    {
+        $source = trim((string) (self::get($table)['url_table'] ?? ''));
+        return '' === $source || $source === $table ? [$table] : [$table, $source];
     }
 
     /** @return list<string> */

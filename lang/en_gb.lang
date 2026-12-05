@@ -85,8 +85,10 @@ linkmap_tables_col_order = Order
 linkmap_tables_col_filter = Filter (WHERE)
 linkmap_tables_col_clang = Language column
 linkmap_tables_col_url = Schemes / URL template
+linkmap_tables_url_table_placeholder = URL profiles of table …
+linkmap_tables_url_table_hint = Optional: table or database view with the same IDs whose URL profiles (url addon, virtual_urls) also apply to this table. After saving, its schemes are listed here.
 linkmap_tables_no_scheme = no URL profile, no virtual URL
-linkmap_tables_help = Label: template with placeholders {column}, e.g. "{name} {lastname}" or "{title} ({year})" – plain text without placeholders is ignored, empty = name/title or first text column. Search columns comma separated, empty = the table's "searchable" fields. List columns comma separated, empty = fields visible in the table manager; column headers are sortable. Filter as SQL condition without WHERE. Language column: datasets are filtered by the caller's language. URL template only needed if neither the url addon nor virtual_urls know the table (placeholders {id}, {clang}, {column}).
+linkmap_tables_help = Label: template with placeholders {column}, e.g. "{name} {lastname}" or "{title} ({year})" – plain text without placeholders is ignored, empty = name/title or first text column. Search columns comma separated, empty = the table's "searchable" fields. List columns comma separated, empty = fields visible in the table manager; column headers are sortable. Filter as SQL condition without WHERE. Language column: datasets are filtered by the caller's language. URL template only needed if neither the url addon nor virtual_urls know the table (placeholders {id}, {clang}, {column}). If the URL profile is defined on another table with the same IDs (e.g. a view), enter it under "URL profiles of table".
 linkmap_tables_save = Save tables
 linkmap_tables_label_no_placeholder = For {0} the label contains no placeholder like {name} – it is ignored and the automatic label is shown.
 linkmap_tables_saved = Dataset sources saved.

@@ -85,8 +85,10 @@ linkmap_tables_col_order = Sortierung
 linkmap_tables_col_filter = Filter (WHERE)
 linkmap_tables_col_clang = Sprachspalte
 linkmap_tables_col_url = Schemata / URL-Template
+linkmap_tables_url_table_placeholder = URL-Profile von Tabelle …
+linkmap_tables_url_table_hint = Optional: Tabelle oder Datenbank-View mit denselben IDs, deren URL-Profile (url-Addon, virtual_urls) auch für diese Tabelle gelten. Nach dem Speichern erscheinen ihre Schemata hier.
 linkmap_tables_no_scheme = kein URL-Profil, keine Virtual URL
-linkmap_tables_help = Bezeichnung: Vorlage mit Platzhaltern {spalte}, z. B. „{name} {nachname}“ oder „{title} ({jahr})“ – reiner Text ohne Platzhalter wird ignoriert, leer = name/title bzw. erste Textspalte. Suchspalten kommasepariert, leer = „durchsuchbar“-Felder der Tabelle. Spalten der Listenansicht kommasepariert, leer = im Table Manager sichtbare Felder; Spaltenköpfe sind sortierbar. Filter als SQL-Bedingung ohne WHERE. Sprachspalte: Datensätze werden nach der Sprache des Aufrufers gefiltert. URL-Template nur nötig, wenn weder url-Addon noch virtual_urls die Tabelle kennen (Platzhalter {id}, {clang}, {spalte}).
+linkmap_tables_help = Bezeichnung: Vorlage mit Platzhaltern {spalte}, z. B. „{name} {nachname}“ oder „{title} ({jahr})“ – reiner Text ohne Platzhalter wird ignoriert, leer = name/title bzw. erste Textspalte. Suchspalten kommasepariert, leer = „durchsuchbar“-Felder der Tabelle. Spalten der Listenansicht kommasepariert, leer = im Table Manager sichtbare Felder; Spaltenköpfe sind sortierbar. Filter als SQL-Bedingung ohne WHERE. Sprachspalte: Datensätze werden nach der Sprache des Aufrufers gefiltert. URL-Template nur nötig, wenn weder url-Addon noch virtual_urls die Tabelle kennen (Platzhalter {id}, {clang}, {spalte}). Liegt das URL-Profil auf einer anderen Tabelle mit denselben IDs (z. B. einer View), diese unter „URL-Profile von Tabelle“ eintragen.
 linkmap_tables_save = Tabellen speichern
 linkmap_tables_label_no_placeholder = Bei {0} enthält die Bezeichnung keinen Platzhalter wie {name} – sie wird ignoriert, angezeigt wird die automatische Bezeichnung.
 linkmap_tables_saved = Datensatz-Quellen gespeichert.
